@@ -1,0 +1,382 @@
+/* ======== RECHARGE APP THEME ======== */
+
+/* Reset and base styles */
+* {
+  box-sizing: border-box;
+}
+
+body, html, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.App {
+  background-image: url('./bgimage.JPG');
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-attachment: fixed;
+  min-height: 100vh;
+  width: 100vw;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.App::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(139, 0, 0, 0.8), rgba(211, 47, 47, 0.8));
+  z-index: -1;
+}
+
+body {
+  color: white;
+}
+
+/* Card styling */
+.card {
+  margin: 30px auto;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  max-width: 900px;
+  color: #333;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+
+/* Navbar styling */
+.navbar {
+  background: rgba(179, 0, 0, 0.9);
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-around;
+  border-radius: 10px;
+  margin: 20px auto;
+  width: 90%;
+  max-width: 1200px;
+  backdrop-filter: blur(10px);
+}
+
+.navbar a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 10px 20px;
+  border-radius: 5px;
+  transition: all 0.3s;
+}
+
+.navbar a:hover {
+  background: rgba(255,255,255,0.3);
+  transform: translateY(-2px);
+}
+
+/* Button styling */
+.primary-btn {
+  background: linear-gradient(135deg, #d32f2f, #b71c1c);
+  color: white;
+  padding: 14px 30px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  margin: 15px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+}
+
+.primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(211, 47, 47, 0.6);
+}
+
+.secondary-btn {
+  background: linear-gradient(135deg, #333, #222);
+  color: white;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-weight: bold;
+  margin: 10px;
+  transition: all 0.3s;
+}
+
+.secondary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Input styling */
+input, select {
+  padding: 14px;
+  margin: 12px auto;
+  border-radius: 10px;
+  border: 2px solid #ddd;
+  width: 80%;
+  max-width: 350px;
+  display: block;
+  font-size: 16px;
+  transition: all 0.3s;
+  text-align: center;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #d32f2f;
+  box-shadow: 0 0 10px rgba(211, 47, 47, 0.3);
+}
+
+/* PLANS PAGE SPECIFIC STYLES */
+.plans-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
+  margin: 40px 0;
+}
+
+.plan-card {
+  background: linear-gradient(135deg, #fff5f5, #ffe6e6);
+  border-radius: 15px;
+  padding: 25px;
+  text-align: center;
+  transition: all 0.3s;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.plan-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+  border-color: #d32f2f;
+}
+
+.plan-card.popular {
+  border: 2px solid #d32f2f;
+  transform: scale(1.05);
+}
+
+.plan-card.popular::before {
+  content: "POPULAR";
+  position: absolute;
+  top: 10px;
+  right: -30px;
+  background: #d32f2f;
+  color: white;
+  padding: 5px 40px;
+  transform: rotate(45deg);
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.plan-price {
+  font-size: 36px;
+  font-weight: bold;
+  color: #d32f2f;
+  margin: 15px 0;
+}
+
+.plan-price span {
+  font-size: 16px;
+  color: #666;
+}
+
+.plan-duration {
+  font-size: 20px;
+  font-weight: bold;
+  margin: 10px 0;
+  color: #333;
+}
+
+.plan-features {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+  text-align: left;
+}
+
+.plan-features li {
+  padding: 8px 0;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.plan-features li:last-child {
+  border-bottom: none;
+}
+
+.plan-features li::before {
+  content: "• ";
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+/* Recharge Page Styles */
+.recharge-form {
+  max-width: 500px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.form-group {
+  margin: 20px auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.form-group label {
+  display: block;
+  margin: 0 auto 8px auto;
+  font-weight: bold;
+  color: #555;
+  text-align: center;
+}
+
+/* History Page Styles */
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.history-table th, .history-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  text-align: left;
+}
+
+.history-table th {
+  background: #ffe6e6;
+  color: #d32f2f;
+  font-weight: bold;
+}
+
+.history-table tr:hover {
+  background: #fff5f5;
+}
+
+.status-completed {
+  color: #4CAF50;
+  font-weight: bold;
+}
+
+.status-pending {
+  color: #FF9800;
+  font-weight: bold;
+}
+
+/* Landing Page */
+.features {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin: 40px 0;
+  flex-wrap: wrap;
+}
+
+.feature-box {
+  background: linear-gradient(135deg, #ffe6e6, #ffcccc);
+  padding: 25px;
+  border-radius: 15px;
+  text-align: center;
+  flex: 1;
+  min-width: 250px;
+  transition: all 0.3s;
+}
+
+.feature-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.feature-box h3 {
+  color: #d32f2f;
+  margin-bottom: 15px;
+}
+
+/* Admin Styles */
+.admin-actions {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin: 20px 0;
+}
+
+.edit-btn {
+  background: #4CAF50;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+.delete-btn {
+  background: #f44336;
+  color: white;
+  padding: 8px 15px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  margin: 0 5px;
+}
+
+/* Signup Page Specific */
+.role-selector {
+  transition: all 0.3s;
+  cursor: pointer;
+}
+
+.role-selector:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Center alignment */
+.card {
+  text-align: center;
+}
+
+.plans-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px auto;
+  max-width: 1200px;
+}
+
+.plan-card {
+  width: 300px;
+  margin: 0;
+  text-align: center;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  text-align: center;
+}
+
+button {
+  display: block;
+  margin: 0 auto;
+}
+
